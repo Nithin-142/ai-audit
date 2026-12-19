@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automation or AI Audit: Support Ticket Triage | Nithin Kumar K N</title>
+<meta name="claude:search" content="A one-page workflow audit of customer support ticket triage. Each of seven steps is classified as automation, classic ML or generative AI, with a failure mode and human review point. Looks like a clean table report.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf7;--fg:#1c1c1a;--mut:#63635e;--line:#d8d8d0;--card:#fff;--a:#1d6b4f;--m:#8a5a00;--h:#6b2d8a;--box:#eef3ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--fg:#ececE6;--mut:#a0a09a;--line:#3a3a35;--card:#1f1f1c;--a:#6fcfa5;--m:#e6b450;--h:#c995e6;--box:#1d2a23}}
+:root[data-theme="dark"]{--bg:#161614;--fg:#ececE6;--mut:#a0a09a;--line:#3a3a35;--card:#1f1f1c;--a:#6fcfa5;--m:#e6b450;--h:#c995e6;--box:#1d2a23}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 16px}
+main{max-width:1100px;margin:auto}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 8px}
+p{margin:6px 0}.mut{color:var(--mut)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.rule{color:var(--a)}.pat{color:var(--m)}.hum{color:var(--h)}
+.box{background:var(--box);border-radius:8px;padding:12px 14px;margin-top:10px}
+ul{margin:6px 0;padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Automation or AI Audit: Support Ticket Triage</h1>
+<p><b>Built by Nithin Kumar K N</b></p>
+<p class="mut">Workflow: a customer emails support, and the ticket is routed, answered and closed. Seven steps, classified by mechanism.</p>
+
+<h2>Workflow map</h2>
+<div class="wrap">
+<table>
+<tr><th>#</th><th>Step</th><th>In → Out</th><th>Mechanism</th><th>Family</th><th>Two-sentence test</th><th>Failure mode → how it is caught</th></tr>
+<tr><td>1</td><td>Ticket intake</td><td>Raw email/form → structured ticket (sender, subject, body, attachments)</td><td><span class="tag rule">Fixed rule</span></td><td>Automation</td><td>The step copies fields from an email into a record in a fixed layout. A written rule gives the same output every time, so no learning is needed.</td><td>Odd email formats drop the body → daily count of inbox mails vs tickets created.</td></tr>
+<tr><td>2</td><td>Spam and duplicate filter</td><td>Ticket → keep / quarantine</td><td><span class="tag pat">Learned pattern</span></td><td>Classic ML (duplicates: rule)</td><td>The step decides if a message looks like past spam from word and sender patterns. Rules cannot list every new spam style, so a trained classifier fits.</td><td>A real customer is quarantined → agent samples the quarantine folder weekly.</td></tr>
+<tr><td>3</td><td>Category routing (billing, bug, how-to)</td><td>Ticket text → queue label</td><td><span class="tag pat">Learned pattern</span></td><td>Classic ML text classifier</td><td>The step predicts a label from wording learned from past tickets. Keywords alone miss paraphrases, so a classifier beats a rule here.</td><td>Wrong queue delays the customer → low-confidence tickets go to a human triage queue; agents can re-route with one click, and re-routes are logged for retraining.</td></tr>
+<tr><td>4</td><td>Priority assignment</td><td>Ticket + customer plan → P1/P2/P3</td><td><span class="tag rule">Fixed rule</span></td><td>Automation</td><td>The step maps plan tier and words like "outage" to a priority via a lookup table. The logic is fully known in advance, so it is a rule, not AI.</td><td>An urgent problem is phrased unusually and gets P3 → agents can bump priority; bumps are reviewed monthly to add rules.</td></tr>
+<tr><td>5</td><td>Draft a reply</td><td>Ticket + help-centre articles → draft text</td><td><span class="tag pat">Learned pattern</span></td><td>Generative AI (with retrieval)</td><td>The step writes new free text, so no fixed template covers it. Output varies each time and can be wrong, so a person must approve it.</td><td>Draft invents a refund policy → agent reviews every draft before send; drafts must cite the article used.</td></tr>
+<tr><td>6</td><td>Refund / escalation decision</td><td>Ticket + account history → approve, deny, escalate</td><td><span class="tag hum">Human judgement</span></td><td>None (a person decides)</td><td>The step weighs goodwill, fairness and money against policy exceptions. That needs accountability, so a person decides.</td><td>Inconsistent decisions across agents → a decision log with a short reason; a lead audits a sample.</td></tr>
+<tr><td>7</td><td>Send, close, survey</td><td>Approved reply → sent email, closed ticket, survey link</td><td><span class="tag rule">Fixed rule</span></td><td>Automation</td><td>The step sends the approved text and updates status on a trigger. Nothing is being predicted or written.</td><td>Ticket closed with no reply sent → alert if status is closed with no outbound message.</td></tr>
+</table>
+</div>
+
+<h2>AI washing check</h2>
+<div class="box">
+<p><b>Claim questioned (step 4):</b> a helpdesk vendor markets "AI-powered priority detection". Looking at the behaviour, it matches plan tier and a keyword list, which is a lookup table. <b>Ruled out as AI</b>: it is automation, and calling it AI would add cost and unpredictability for no gain.</p>
+<p><b>Claim questioned (step 3):</b> "AI routing" is credible only if it handles paraphrases it was never given keywords for. If it only matches a keyword list, it would be washing too. The test is to send reworded tickets and see if routing holds.</p>
+</div>
+
+<h2>Human review points for every AI step</h2>
+<ul>
+<li>Step 2: agent weekly sample of quarantined mail.</li>
+<li>Step 3: low-confidence tickets go to a human triage queue; agents correct labels.</li>
+<li>Step 5: agent approves or edits every draft before it is sent.</li>
+</ul>
+
+<h2>Recommendation</h2>
+<div class="box">
+<p><b>Best candidate for AI: step 5, drafting the reply.</b> It is the most time-consuming, language-heavy step, and fixed rules cannot do it. The cost of a bad draft is low because an agent reviews it before the customer sees it, and every edit gives feedback to improve it. Steps 1, 4 and 7 should stay plain automation, and step 6 stays with a person.</p>
+</div>
+</main>
+</body>
+</html>
